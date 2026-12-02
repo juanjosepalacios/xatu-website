@@ -16,7 +16,7 @@
         <a href="xatu.html">XATU</a>
         <a href="optix.html">Optix</a>
         <a href="xatu-gtf.html">XATU.GTF</a>
-        <a href="#start">Get started</a>
+        <a href="#workflow">Workflow</a>
         <a href="#cite">Citation</a>
         <a href="https://github.com/xatu-code">GitHub</a>
       </div>
@@ -26,7 +26,7 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap">
         <h1 id="title">Excitons from atomistic calculations</h1>
-        <p>XATU solves the Bethe–Salpeter equation for excitons in crystals, starting from tight-binding or first-principles electronic structures in a localized orbital basis.</p>
+        <p>The XATU ecosystem brings together tools for calculating excitons and their linear and nonlinear optical signatures from atomistic models of crystals.</p>
         <div class="actions">
           <a class="button" href="https://xatu-documentation.readthedocs.io/en/latest/">Read the documentation</a>
           <a class="button secondary" href="https://github.com/xatu-code/xatu">Get the source code</a>
@@ -51,13 +51,15 @@
           </article>
         </div>
       </section>
-      <section id="start" aria-labelledby="start-title">
-        <h2 id="start-title">Get started</h2>
-        <ul class="resources">
-          <li><a href="https://xatu-documentation.readthedocs.io/en/latest/installation.html">Installation</a><span>Build XATU on Linux or macOS.</span></li>
-          <li><a href="https://xatu-documentation.readthedocs.io/en/latest/quickstart.html">Quick start</a><span>Calculate excitons and optical absorption in monolayer hBN.</span></li>
-          <li><a href="https://github.com/xatu-code/xatu/issues">Report an issue</a><span>Ask about an unexpected result or report a bug.</span></li>
-        </ul>
+      <section id="workflow" aria-labelledby="workflow-title">
+        <h2 id="workflow-title">How the ecosystem works</h2>
+        <ol>
+          <li><strong>Start from an electronic structure.</strong> XATU reads Slater–Koster models (<code>.model</code>), CRYSTAL output (<code>.outp</code>), or Wannier90 tight-binding files (<code>_tb.dat</code>).</li>
+          <li><strong>Solve for excitons in XATU.</strong> The Bethe–Salpeter calculation produces exciton energies (<code>.eigval</code>) and eigenstates (<code>.states</code>). XATU can also analyze these states and calculate linear optical conductivity.</li>
+          <li><strong>Calculate optical response in Optix.</strong> Use the Wannier90 model alone for independent-particle optics, or add the XATU energies and states computed from the same model to include electron–hole interactions. Optix supports linear conductivity and shift current.</li>
+        </ol>
+        <p><a href="xatu-gtf.html">XATU.GTF</a> is the first-principles Gaussian-basis implementation under development. It uses ab initio Hamiltonian and overlap matrices to build the Bethe–Salpeter problem.</p>
+        <p><a href="https://github.com/xatu-code#how-the-ecosystem-works">XATU ecosystem overview on GitHub</a></p>
       </section>
       <section id="cite" aria-labelledby="cite-title">
         <h2 id="cite-title">Cite XATU and Optix</h2>
