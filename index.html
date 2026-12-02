@@ -53,12 +53,7 @@
       </section>
       <section id="workflow" aria-labelledby="workflow-title">
         <h2 id="workflow-title">How the ecosystem works</h2>
-        <ol>
-          <li><strong>Start from an electronic structure.</strong> XATU reads Slater–Koster models (<code>.model</code>), CRYSTAL output (<code>.outp</code>), or Wannier90 tight-binding files (<code>_tb.dat</code>).</li>
-          <li><strong>Solve for excitons in XATU.</strong> The Bethe–Salpeter calculation produces exciton energies (<code>.eigval</code>) and eigenstates (<code>.states</code>). XATU can also analyze these states and calculate linear optical conductivity.</li>
-          <li><strong>Calculate optical response in OptiX.</strong> Use the Wannier90 model alone for independent-particle optics, or add the XATU energies and states computed from the same model to include electron–hole interactions. OptiX supports linear conductivity and shift current.</li>
-        </ol>
-        <p><a href="xatu-gtf.html">XATU.GTF</a> is the first-principles Gaussian-basis implementation under development. It uses ab initio Hamiltonian and overlap matrices to build the Bethe–Salpeter problem.</p>
+        <p>The diagram shows how electronic-structure calculations feed into the XATU ecosystem. XATU uses an effective Bethe–Salpeter approach to compute excitons, while XATU.GTF is being developed for first-principles calculations with Gaussian orbitals. OptiX can use exciton results to calculate optical responses, or take an electronic Hamiltonian directly for independent-particle calculations.</p>
         <figure style="margin:1.5rem 0">
           <a href="https://raw.githubusercontent.com/xatu-code/.github/main/profile/images/XATU_flowchart.jpg"><img src="https://raw.githubusercontent.com/xatu-code/.github/main/profile/images/XATU_flowchart.jpg" width="960" height="540" loading="lazy" style="display:block;max-width:100%;height:auto;border:1px solid var(--line)" alt="XATU ecosystem workflow showing Hamiltonian inputs, exciton calculations in XATU and XATU.GTF, and optical response in OptiX"></a>
           <figcaption style="margin-top:.5rem">XATU ecosystem workflow. Select the diagram to view it at full size.</figcaption>
