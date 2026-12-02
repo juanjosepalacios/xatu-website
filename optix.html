@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Optix | XATU ecosystem</title>
+  <title>OptiX | XATU ecosystem</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,14 +13,14 @@
       <a class="brand" href="./">XATU ecosystem</a>
       <div class="navlinks">
         <a href="xatu.html">XATU</a>
-        <a href="optix.html" aria-current="page">Optix</a>
+        <a href="optix.html" aria-current="page">OptiX</a>
         <a href="xatu-gtf.html">XATU.GTF</a>
       </div>
     </nav>
   </header>
   <main id="main">
     <section class="hero"><div class="wrap">
-      <h1>Optix</h1>
+      <h1>OptiX</h1>
       <p>Compute linear optical conductivity and shift current from a Wannier90 model, with optional excitonic effects from XATU.</p>
       <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Usage</a><a class="button secondary" href="#keywords">Input keywords</a></div>
     </div></section>
@@ -30,7 +30,7 @@ git clone https://github.com/xatu-code/optix.git
 cd optix
 make</code></pre><p><a href="https://optix-documentation.readthedocs.io/en/latest/installation.html">Build options for macOS and Intel MKL</a></p></section>
       <section id="usage"><h2>Usage</h2><p>Run <code>opticx</code> with one input file from the directory where you want the output.</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>/path/to/optix/bin/opticx input.txt</code></pre><p>For independent-particle absorbance, set <code>Xatu_interface</code> to <code>false</code>, <code>OME_sp</code> to <code>linear</code>, and <code>Response</code> to <code>absorbance</code>. For shift current, select <code>nonlinear</code> matrix elements and <code>shift_shiftvector</code>.</p><p>For an excitonic run, solve the BSE in XATU using the same Wannier90 model and filling. Export energies and states with <code>-e -c</code>, then list the two paths under <code>Xatu_interface</code>. Set <code>OME_ex</code> to the appropriate response order.</p><p><a href="https://optix-documentation.readthedocs.io/en/latest/quickstart.html">GeS and hBN examples</a> · <a href="https://optix-documentation.readthedocs.io/en/latest/workflows.html">Calculation workflows</a></p></section>
-      <section id="keywords"><h2>Input keywords</h2><p>Write each keyword as <code># Keyword</code>, including the space, then put its value on the next line.</p><dl><dt><strong><code>Periodic dimensions</code></strong></dt><dd>Number of periodic directions. The documented workflow focuses on 2D materials.</dd><dt><strong><code>Wannier90_filename</code></strong></dt><dd>Path to the Wannier90 <code>_tb.dat</code> model.</dd><dt><strong><code>Xatu_interface</code></strong></dt><dd>Use <code>false</code> for independent particles. For <code>true</code>, add the <code>.eigval</code> and <code>.states</code> paths on the next two lines, in that order.</dd><dt><strong><code>Nfermi</code></strong></dt><dd>Occupied band count. Match the XATU filling when using excitons.</dd><dt><strong><code>Bandlist / Ncells</code></strong></dt><dd>Relative band indices and k-points per direction for standalone calculations. With the XATU interface, the states file supplies both.</dd><dt><strong><code>Exciton_cutoff</code></strong></dt><dd>Number of low-energy exciton states included.</dd><dt><strong><code>OME_sp / OME_ex</code></strong></dt><dd>Set the independent-particle or excitonic matrix elements to <code>linear</code>, <code>nonlinear</code>, or <code>none</code>. The last option is used in workflows that reuse existing files.</dd><dt><strong><code>Response</code></strong></dt><dd>Use <code>absorbance</code> for linear conductivity or <code>shift_shiftvector</code> for shift current.</dd><dt><strong><code>Energy_variables</code></strong></dt><dd>Minimum and maximum photon energy, broadening (all in eV), and number of frequency points.</dd><dt><strong><code>Broadening_type</code></strong></dt><dd>Choose <code>lorentzian</code> or <code>gaussian</code>.</dd><dt><strong><code>Write_ex_kresolved / Cache_ome_ex</code></strong></dt><dd>Optional output for k-resolved exciton matrix elements and optional caching for second-order exciton calculations.</dd></dl><p><a href="https://optix-documentation.readthedocs.io/en/latest/input_file.html">Full Optix keyword reference</a></p></section>
+      <section id="keywords"><h2>Input keywords</h2><p>Write each keyword as <code># Keyword</code>, including the space, then put its value on the next line.</p><dl><dt><strong><code>Periodic dimensions</code></strong></dt><dd>Number of periodic directions. The documented workflow focuses on 2D materials.</dd><dt><strong><code>Wannier90_filename</code></strong></dt><dd>Path to the Wannier90 <code>_tb.dat</code> model.</dd><dt><strong><code>Xatu_interface</code></strong></dt><dd>Use <code>false</code> for independent particles. For <code>true</code>, add the <code>.eigval</code> and <code>.states</code> paths on the next two lines, in that order.</dd><dt><strong><code>Nfermi</code></strong></dt><dd>Occupied band count. Match the XATU filling when using excitons.</dd><dt><strong><code>Bandlist / Ncells</code></strong></dt><dd>Relative band indices and k-points per direction for standalone calculations. With the XATU interface, the states file supplies both.</dd><dt><strong><code>Exciton_cutoff</code></strong></dt><dd>Number of low-energy exciton states included.</dd><dt><strong><code>OME_sp / OME_ex</code></strong></dt><dd>Set the independent-particle or excitonic matrix elements to <code>linear</code>, <code>nonlinear</code>, or <code>none</code>. The last option is used in workflows that reuse existing files.</dd><dt><strong><code>Response</code></strong></dt><dd>Use <code>absorbance</code> for linear conductivity or <code>shift_shiftvector</code> for shift current.</dd><dt><strong><code>Energy_variables</code></strong></dt><dd>Minimum and maximum photon energy, broadening (all in eV), and number of frequency points.</dd><dt><strong><code>Broadening_type</code></strong></dt><dd>Choose <code>lorentzian</code> or <code>gaussian</code>.</dd><dt><strong><code>Write_ex_kresolved / Cache_ome_ex</code></strong></dt><dd>Optional output for k-resolved exciton matrix elements and optional caching for second-order exciton calculations.</dd></dl><p><a href="https://optix-documentation.readthedocs.io/en/latest/input_file.html">Full OptiX keyword reference</a></p></section>
     </div>
   </main>
   <footer><div class="wrap"><a href="./">Ecosystem home</a><a href="https://github.com/xatu-code/optix">Source code</a></div></footer>

@@ -14,7 +14,7 @@
       <a class="brand" href="./">XATU</a>
       <div class="navlinks">
         <a href="xatu.html">XATU</a>
-        <a href="optix.html">Optix</a>
+        <a href="optix.html">OptiX</a>
         <a href="xatu-gtf.html">XATU.GTF</a>
         <a href="#workflow">Workflow</a>
         <a href="#cite">Citation</a>
@@ -42,7 +42,7 @@
             <p>A C++ library and command-line program for computing exciton energies, wavefunctions, and linear optical conductivity. It accepts Slater–Koster models, CRYSTAL output, and Wannier90 tight-binding Hamiltonians.</p>
           </article>
           <article>
-            <h3><a href="optix.html">Optix</a></h3>
+            <h3><a href="optix.html">OptiX</a></h3>
             <p>A Fortran program for linear and nonlinear optical response, including shift current. It can use XATU exciton states or work at the independent-particle level.</p>
           </article>
           <article>
@@ -56,19 +56,20 @@
         <ol>
           <li><strong>Start from an electronic structure.</strong> XATU reads Slater–Koster models (<code>.model</code>), CRYSTAL output (<code>.outp</code>), or Wannier90 tight-binding files (<code>_tb.dat</code>).</li>
           <li><strong>Solve for excitons in XATU.</strong> The Bethe–Salpeter calculation produces exciton energies (<code>.eigval</code>) and eigenstates (<code>.states</code>). XATU can also analyze these states and calculate linear optical conductivity.</li>
-          <li><strong>Calculate optical response in Optix.</strong> Use the Wannier90 model alone for independent-particle optics, or add the XATU energies and states computed from the same model to include electron–hole interactions. Optix supports linear conductivity and shift current.</li>
+          <li><strong>Calculate optical response in OptiX.</strong> Use the Wannier90 model alone for independent-particle optics, or add the XATU energies and states computed from the same model to include electron–hole interactions. OptiX supports linear conductivity and shift current.</li>
         </ol>
         <p><a href="xatu-gtf.html">XATU.GTF</a> is the first-principles Gaussian-basis implementation under development. It uses ab initio Hamiltonian and overlap matrices to build the Bethe–Salpeter problem.</p>
         <figure style="margin:1.5rem 0">
-          <a href="https://raw.githubusercontent.com/xatu-code/.github/main/profile/images/XATU_flowchart.jpg"><img src="https://raw.githubusercontent.com/xatu-code/.github/main/profile/images/XATU_flowchart.jpg" width="960" height="540" loading="lazy" style="display:block;max-width:100%;height:auto;border:1px solid var(--line)" alt="XATU ecosystem workflow showing Hamiltonian inputs, exciton calculations in XATU and XATU.GTF, and optical response in Optix"></a>
+          <a href="https://raw.githubusercontent.com/xatu-code/.github/main/profile/images/XATU_flowchart.jpg"><img src="https://raw.githubusercontent.com/xatu-code/.github/main/profile/images/XATU_flowchart.jpg" width="960" height="540" loading="lazy" style="display:block;max-width:100%;height:auto;border:1px solid var(--line)" alt="XATU ecosystem workflow showing Hamiltonian inputs, exciton calculations in XATU and XATU.GTF, and optical response in OptiX"></a>
           <figcaption style="margin-top:.5rem">XATU ecosystem workflow. Select the diagram to view it at full size.</figcaption>
         </figure>
         <p><a href="https://github.com/xatu-code#how-the-ecosystem-works">XATU ecosystem overview on GitHub</a></p>
       </section>
       <section id="cite" aria-labelledby="cite-title">
-        <h2 id="cite-title">Cite XATU and Optix</h2>
+        <h2 id="cite-title">Cite XATU, OptiX, and XATU.GTF</h2>
         <p>A. J. Uría-Álvarez, J. J. Esteve-Paredes, M. A. García-Blázquez and J. J. Palacios. <a href="https://doi.org/10.1016/j.cpc.2023.109001">Efficient computation of optical excitations in two-dimensional materials with the Xatu code</a>. <em>Computer Physics Communications</em> <strong>295</strong>, 109001 (2024).</p>
-        <p>For Optix, also cite J. J. Esteve-Paredes et al., <a href="https://doi.org/10.1038/s41524-024-01504-2">Excitons in nonlinear optical responses: shift current in MoS₂ and GeS monolayers</a>, <em>npj Computational Materials</em> <strong>11</strong>, 13 (2025).</p>
+        <p>For OptiX, also cite J. J. Esteve-Paredes et al., <a href="https://doi.org/10.1038/s41524-024-01504-2">Excitons in nonlinear optical responses: shift current in MoS₂ and GeS monolayers</a>, <em>npj Computational Materials</em> <strong>11</strong>, 13 (2025).</p>
+        <p>For XATU.GTF, cite M. A. García-Blázquez and J. J. Palacios. <a href="https://doi.org/10.1103/PhysRevResearch.7.013156">First-principles excitons in periodic systems with Gaussian density fitting and Ewald potential functions</a>. <em>Physical Review Research</em> <strong>7</strong>, 013156 (2025).</p>
       </section>
     </div>
   </main>
