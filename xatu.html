@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XATU | XATU ecosystem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="./">XATU ecosystem</a>
+      <div class="navlinks">
+        <a href="xatu.html" aria-current="page">XATU</a>
+        <a href="optix.html">Optix</a>
+        <a href="xatu-gtf.html">XATU.GTF</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero"><div class="wrap">
+      <h1>XATU</h1>
+      <p>Solve the Bethe–Salpeter equation for excitons in crystals using a localized-orbital Hamiltonian.</p>
+      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Usage</a><a class="button secondary" href="#keywords">Input keywords</a></div>
+    </div></section>
+    <div class="wrap content">
+      <section id="installation"><h2>Installation</h2><p>Install GCC with C++ and Fortran support, OpenMP, Armadillo, OpenBLAS, LAPACK, and ARPACK. On Ubuntu, Debian, or WSL:</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>sudo apt-get install g++ gfortran libarmadillo-dev libopenblas-dev liblapack-dev libarpack2-dev
+git clone https://github.com/xatu-code/xatu.git
+cd xatu
+make build
+make xatu
+bin/xatu --help</code></pre><p><a href="https://xatu-documentation.readthedocs.io/en/latest/installation.html">macOS installation and optional HDF5 support</a></p></section>
+      <section id="usage"><h2>Usage</h2><p>Pass the electronic-structure file followed by the exciton configuration. In Wannier90 mode, give the number of occupied bands after <code>--w90</code>.</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>bin/xatu -n 10 -e -c system.model exciton.in
+bin/xatu --w90 1 -n 10 -e -c hBN_tb.dat hBN_exciton.in</code></pre><p><code>-n</code> sets the requested number of states, <code>-e</code> writes energies, and <code>-c</code> writes eigenstates. <code>-a</code> calculates optical conductivity using <code>kubo_w.in</code> in the working directory.</p><p><a href="https://xatu-documentation.readthedocs.io/en/latest/quickstart.html">Monolayer hBN tutorial</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/usage.html">Command-line reference</a></p></section>
+      <section id="keywords"><h2>Input keywords</h2><p>Put each exciton keyword on its own line after <code>#</code>, followed by its value on the next line.</p><dl><dt><strong><code>label</code></strong></dt><dd>Prefix for output files.</dd><dt><strong><code>ncells</code></strong></dt><dd>Number of k-points along each reciprocal direction.</dd><dt><strong><code>bands / bandlist</code></strong></dt><dd>Use a band count near the gap or select band indices explicitly. Index 0 denotes the highest valence band, and 1 the lowest conduction band.</dd><dt><strong><code>dielectric</code></strong></dt><dd>Substrate and medium permittivities and the Rytova–Keldysh screening length in ångströms.</dd><dt><strong><code>potential</code></strong></dt><dd>Direct interaction: <code>keldysh</code>, <code>coulomb</code>, or <code>rpa</code>. RPA requires a screening input and the reciprocal-space method.</dd><dt><strong><code>exchange / exchange.potential</code></strong></dt><dd>Enable exchange and select its interaction potential.</dd><dt><strong><code>gcutoff</code></strong></dt><dd>Reciprocal-vector cutoff. Its presence selects reciprocal-space matrix elements.</dd><dt><strong><code>scissor</code></strong></dt><dd>Rigid shift in electron–hole transition energies, in eV.</dd></dl><p><a href="https://xatu-documentation.readthedocs.io/en/latest/input_files/exciton.html">Full exciton keyword reference</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/input_files/screening.html">Screening input</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/input_files/absorption.html">Optical input</a></p></section>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="./">Ecosystem home</a><a href="https://github.com/xatu-code/xatu">Source code</a></div></footer>
+</body>
+</html>

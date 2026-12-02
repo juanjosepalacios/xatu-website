@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XATU.GTF | XATU ecosystem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="./">XATU ecosystem</a>
+      <div class="navlinks">
+        <a href="xatu.html">XATU</a>
+        <a href="optix.html">Optix</a>
+        <a href="xatu-gtf.html" aria-current="page">XATU.GTF</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero"><div class="wrap">
+      <h1>XATU.GTF</h1>
+      <p>Provisional first-principles Bethe–Salpeter implementation using Gaussian-type functions.</p>
+      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Usage</a><a class="button secondary" href="#keywords">Input keywords</a></div>
+    </div></section>
+    <div class="wrap content">
+      <section id="installation"><h2>Installation</h2><p>The repository provides an MPI makefile. It uses an MPI C++17 compiler wrapper, gfortran, OpenMP, Armadillo, and BLAS/LAPACK. Match the BLAS integer interface to the Armadillo settings in the makefile before building.</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>git clone https://github.com/xatu-code/XatuGTF.git
+cd XatuGTF
+make -f Makefile_MPI build
+make -f Makefile_MPI xatuGTF_diagW_MPI</code></pre><p><a href="https://github.com/xatu-code/XatuGTF/blob/main/Makefile_MPI">Makefile and build options</a></p></section>
+      <section id="usage"><h2>Usage</h2><p>XATU.GTF uses separate source drivers for Gaussian integrals, BSE matrix blocks, diagonalization, and absorption. Start with the repository’s CRYSTAL output and Gaussian basis examples. For the direct diagonal BSE block, edit the settings in <code>main/xatuGTF_diagW_MPI.cpp</code> before compiling. Set <code>outp_file</code> and <code>exciton_file</code> to your inputs, <code>ncells</code> to the number of real-space Hamiltonian and overlap matrices to read, and <code>metric</code> and <code>intName</code> to match the precomputed integrals. Launch from the repository root with an MPI rank count compatible with the driver’s momentum displacements.</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>mpirun -np &lt;ranks&gt; bin/xatuGTF_diagW_MPI</code></pre><p><a href="https://github.com/xatu-code/XatuGTF/tree/main/InputFiles">Example files</a> · <a href="https://github.com/xatu-code/XatuGTF/tree/main/main">Driver sources</a></p></section>
+      <section id="keywords"><h2>Input keywords</h2><p>These are the Gaussian-mode fields recognized by the exciton configuration parser. Put the keyword on a line starting with <code>#</code> and the value on the next line.</p><dl><dt><strong><code>mode</code></strong></dt><dd>Use <code>gaussian</code> for the Gaussian BSE setup.</dd><dt><strong><code>label</code></strong></dt><dd>Run label.</dd><dt><strong><code>nki</code></strong></dt><dd>Required BSE k-mesh dimensions.</dd><dt><strong><code>nkipol</code></strong></dt><dd>Required mesh dimensions for the polarizability.</dd><dt><strong><code>nbands / bandlist</code></strong></dt><dd>Specify one of these. Use valence and conduction band counts or an explicit list of relative band indices.</dd><dt><strong><code>alpha</code></strong></dt><dd>Nonnegative attenuation parameter.</dd><dt><strong><code>totalmomentum</code></strong></dt><dd>Three components of the exciton total momentum.</dd><dt><strong><code>scissor</code></strong></dt><dd>Energy correction applied to conduction–valence transitions.</dd></dl><p><a href="https://github.com/xatu-code/XatuGTF/blob/main/src/ConfigurationExciton.cpp">Configuration parser</a> · <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_diagW_MPI.cpp">Direct diagonal BSE driver</a></p></section>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="./">Ecosystem home</a><a href="https://github.com/xatu-code/XatuGTF">Source code</a></div></footer>
+</body>
+</html>
