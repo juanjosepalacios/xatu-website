@@ -22,12 +22,12 @@
     <section class="hero"><div class="wrap">
       <h1>XATU</h1>
       <p>Solve the Bethe–Salpeter equation for excitons in crystals using a localized-orbital Hamiltonian.</p>
-      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Usage</a><a class="button secondary" href="#screening">Microscopic screening</a><a class="button secondary" href="#calculations">Calculations</a></div>
+      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Usage</a><a class="button secondary" href="#calculations">Calculations</a></div>
     </div></section>
     <div class="wrap content">
       <section id="calculations">
         <h2>What you can calculate</h2>
-        <p>Calculate exciton energies, binding energies, and wavefunctions from tight-binding, Wannier90, or CRYSTAL electronic structures. Analyze exciton localization, spin projections, and oscillator strengths, and calculate linear optical conductivity and absorption. For 2D and quasi-2D materials, calculate microscopic dielectric screening and use it in the Bethe–Salpeter equation.</p>
+        <p>Calculate exciton energies, binding energies, and wavefunctions from tight-binding, Wannier90, or CRYSTAL electronic structures. Analyze exciton localization, spin projections, and oscillator strengths, and calculate linear optical conductivity and absorption.</p>
         <h3>Examples</h3>
         <ul class="calculation-examples">
           <li><strong>Monolayer hBN.</strong> Calculate the exciton spectrum and identify the states that contribute to optical absorption. <a href="https://xatu-documentation.readthedocs.io/en/latest/quickstart.html">Quick-start tutorial</a>
@@ -51,7 +51,7 @@
         <p>Install GCC with C++ and Fortran support, OpenMP, Armadillo, OpenBLAS, LAPACK, and ARPACK. On Ubuntu, Debian, or WSL:</p>
         <pre style="overflow:auto;padding:1rem;background:#e4efed"><code>sudo apt-get install g++ gfortran libarmadillo-dev libopenblas-dev liblapack-dev libarpack2-dev</code></pre>
         <h3>Build the current version</h3>
-        <p>The default branch includes Wannier90 input, microscopic RPA screening, and optional band self-energy corrections.</p>
+        <p>The default branch includes Wannier90 input and optional band self-energy corrections.</p>
         <pre style="overflow:auto;padding:1rem;background:#e4efed"><code>git clone https://github.com/xatu-code/xatu.git
 cd xatu
 make build
@@ -61,12 +61,6 @@ bin/xatu --help</code></pre>
       </section>
       <section id="usage"><h2>Usage</h2><p>Pass the electronic-structure file followed by the exciton configuration. In Wannier90 mode, give the number of occupied bands after <code>--w90</code>.</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>bin/xatu -n 10 -e -c system.model exciton.in
 bin/xatu --w90 1 -n 10 -e -c hBN_tb.dat hBN_exciton.in</code></pre><p><code>-n</code> sets the requested number of states, <code>-e</code> writes energies, and <code>-c</code> writes eigenstates. <code>-a</code> calculates optical conductivity using <code>kubo_w.in</code> in the working directory.</p><p><a href="https://xatu-documentation.readthedocs.io/en/latest/quickstart.html">Monolayer hBN tutorial</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/usage.html">Command-line reference</a></p></section>
-      <section id="screening">
-        <h2>Microscopic screening</h2>
-        <p>XATU computes the static dielectric response within the random-phase approximation (RPA) for strictly 2D and quasi-2D systems. Pass a screening configuration with <code>-z</code> (<code>--screening</code>), along with the electronic-structure and exciton inputs.</p>
-        <p>To solve the BSE with microscopic screening, set <code>potential</code> to <code>rpa</code> in the exciton input, include <code>gcutoff</code> to select reciprocal-space matrix elements, and set <code>function</code> to <code>exciton</code> in the screening input. For screening calculations alone, choose <code>dielectric</code>, <code>inversedielectric</code>, or <code>polarizability</code>.</p>
-        <p><a href="https://github.com/xatu-code/xatu/tree/master/examples/screeningconfig">Example screening inputs</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/input_files/screening.html">Screening keyword reference</a> · <a href="https://doi.org/10.1038/s41524-026-02283-8">Microscopic screening paper</a></p>
-      </section>
     </div>
   </main>
   <footer><div class="wrap"><a href="./">Ecosystem home</a><a href="https://github.com/xatu-code/xatu">Source code</a></div></footer>
