@@ -43,7 +43,7 @@
             </figure>
           </li>
         </ul>
-        <p><a href="https://xatu-documentation.readthedocs.io/en/latest/index.html">XATU documentation</a></p>
+        <p><a href="https://optix-documentation.readthedocs.io/en/latest/">OptiX documentation</a></p>
       </section>
       <section id="installation"><h2>Installation</h2><p>The Fortran build uses gfortran, OpenMP, and BLAS/LAPACK via OpenBLAS or Intel MKL. On Ubuntu, Debian, or WSL:</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>sudo apt-get install gfortran libopenblas-dev
 git clone https://github.com/xatu-code/optix.git
@@ -52,6 +52,6 @@ make</code></pre><p><a href="https://optix-documentation.readthedocs.io/en/lates
       <section id="usage"><h2>Usage</h2><p>Run <code>opticx</code> with one input file from the directory where you want the output.</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>/path/to/optix/bin/opticx input.txt</code></pre><p>For independent-particle absorbance, set <code>Xatu_interface</code> to <code>false</code>, <code>OME_sp</code> to <code>linear</code>, and <code>Response</code> to <code>absorbance</code>. For shift current, select <code>nonlinear</code> matrix elements and <code>shift_shiftvector</code>.</p><p>For an excitonic run, solve the BSE in XATU using the same Wannier90 model and filling. Export energies and states with <code>-e -c</code>, then list the two paths under <code>Xatu_interface</code>. Set <code>OME_ex</code> to the appropriate response order.</p><p><a href="https://optix-documentation.readthedocs.io/en/latest/quickstart.html">GeS and hBN examples</a> · <a href="https://optix-documentation.readthedocs.io/en/latest/workflows.html">Calculation workflows</a></p></section>
     </div>
   </main>
-  <footer><div class="wrap"><a href="./">Ecosystem home</a><a href="https://xatu-documentation.readthedocs.io/en/latest/index.html">XATU documentation</a></div></footer>
+  <footer><div class="wrap"><a href="./">Ecosystem home</a><a href="https://optix-documentation.readthedocs.io/en/latest/">OptiX documentation</a></div></footer>
 </body>
 </html>
