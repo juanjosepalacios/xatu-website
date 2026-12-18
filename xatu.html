@@ -22,7 +22,7 @@
     <section class="hero"><div class="wrap">
       <h1>XATU</h1>
       <p>Solve the Bethe–Salpeter equation for excitons in crystals using a localized-orbital Hamiltonian.</p>
-      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Usage</a><a class="button secondary" href="#calculations">Calculations</a></div>
+      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Basic usage</a><a class="button secondary" href="#calculations">Calculations</a></div>
     </div></section>
     <div class="wrap content">
       <section id="calculations">
@@ -58,7 +58,7 @@ make xatu
 bin/xatu --help</code></pre>
         <p><a href="https://xatu-documentation.readthedocs.io/en/latest/installation.html">macOS installation and optional HDF5 support</a></p>
       </section>
-      <section id="usage"><h2>Usage</h2><p>Pass the electronic-structure file followed by the exciton configuration. In Wannier90 mode, give the number of occupied bands after <code>--w90</code>.</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>bin/xatu -n 10 -e -c system.model exciton.in
+      <section id="usage"><h2>Basic usage</h2><p>Pass the electronic-structure file followed by the exciton configuration. In Wannier90 mode, give the number of occupied bands after <code>--w90</code>.</p><pre style="overflow:auto;padding:1rem;background:#e4efed"><code>bin/xatu -n 10 -e -c system.model exciton.in
 bin/xatu --w90 1 -n 10 -e -c hBN_tb.dat hBN_exciton.in</code></pre><p><code>-n</code> sets the requested number of states, <code>-e</code> writes energies, and <code>-c</code> writes eigenstates. <code>-a</code> calculates optical conductivity using <code>kubo_w.in</code> in the working directory.</p><p><a href="https://xatu-documentation.readthedocs.io/en/latest/quickstart.html">Monolayer hBN tutorial</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/usage.html">Command-line reference</a></p></section>
     </div>
   </main>
