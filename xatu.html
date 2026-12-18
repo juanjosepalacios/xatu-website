@@ -29,9 +29,19 @@
         <h2>What you can calculate</h2>
         <p>Calculate exciton energies, binding energies, and wavefunctions from tight-binding, Wannier90, or CRYSTAL electronic structures. Analyze exciton localization, spin projections, and oscillator strengths, and calculate linear optical conductivity and absorption. For 2D and quasi-2D materials, calculate microscopic dielectric screening and use it in the Bethe–Salpeter equation.</p>
         <h3>Examples</h3>
-        <ul>
-          <li><strong>Monolayer hBN.</strong> Calculate the exciton spectrum and identify the states that contribute to optical absorption. <a href="https://xatu-documentation.readthedocs.io/en/latest/quickstart.html">Quick-start tutorial</a></li>
-          <li><strong>Monolayer MoS₂.</strong> Resolve the A and B exciton peaks in the optical spectrum. <a href="https://doi.org/10.1016/j.cpc.2023.109001">Published example</a></li>
+        <ul class="calculation-examples">
+          <li><strong>Monolayer hBN.</strong> Calculate the exciton spectrum and identify the states that contribute to optical absorption. <a href="https://xatu-documentation.readthedocs.io/en/latest/quickstart.html">Quick-start tutorial</a>
+            <figure>
+              <a href="figures/xatu-hbn.webp"><img src="figures/xatu-hbn.webp" width="636" height="528" loading="lazy" decoding="async" alt="Excitonic and independent-particle optical conductivity of monolayer hBN"></a>
+              <figcaption>The Bethe–Salpeter spectrum shows sharp exciton peaks below the independent-particle onset. Figure 5 from Uría-Álvarez et al., <a href="https://doi.org/10.1016/j.cpc.2023.109001">Efficient computation of optical excitations in two-dimensional materials with the Xatu code</a>, Comput. Phys. Commun. 295, 109001 (2024).</figcaption>
+            </figure>
+          </li>
+          <li><strong>Monolayer MoS₂.</strong> Resolve the A and B exciton peaks in the optical spectrum. <a href="https://doi.org/10.1016/j.cpc.2023.109001">Published example</a>
+            <figure>
+              <a href="figures/xatu-mos2.webp"><img src="figures/xatu-mos2.webp" width="636" height="528" loading="lazy" decoding="async" alt="Optical conductivity of monolayer MoS₂ with and without excitons"></a>
+              <figcaption>The first two peaks in the Bethe–Salpeter spectrum are the A and B excitons. Figure 11 from Uría-Álvarez et al., <a href="https://doi.org/10.1016/j.cpc.2023.109001">Efficient computation of optical excitations in two-dimensional materials with the Xatu code</a>, Comput. Phys. Commun. 295, 109001 (2024).</figcaption>
+            </figure>
+          </li>
         </ul>
         <p>Optional band self-energy corrections are available in the real-space workflow.</p>
         <p><a href="https://github.com/xatu-code/xatu">XATU on GitHub</a></p>

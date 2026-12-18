@@ -45,3 +45,27 @@ footer span, .resources span { color: var(--muted); }
   .navlinks { gap: .5rem 1rem; }
   .resources li { grid-template-columns: 1fr; }
 }
+
+.calculation-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.calculation-examples figure {
+  margin: .75rem 0 0;
+}
+.calculation-examples img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34rem;
+  object-fit: contain;
+  background: white;
+  border: 1px solid var(--line);
+}
+.calculation-examples figcaption {
+  margin-top: .5rem;
+  font-size: .9rem;
+}
