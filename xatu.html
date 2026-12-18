@@ -22,9 +22,20 @@
     <section class="hero"><div class="wrap">
       <h1>XATU</h1>
       <p>Solve the Bethe–Salpeter equation for excitons in crystals using a localized-orbital Hamiltonian.</p>
-      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Usage</a><a class="button secondary" href="#screening">Microscopic screening</a><a class="button secondary" href="#keywords">Input keywords</a></div>
+      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#usage">Usage</a><a class="button secondary" href="#screening">Microscopic screening</a><a class="button secondary" href="#calculations">Calculations</a></div>
     </div></section>
     <div class="wrap content">
+      <section id="calculations">
+        <h2>What you can calculate</h2>
+        <p>Calculate exciton energies, binding energies, and wavefunctions from tight-binding, Wannier90, or CRYSTAL electronic structures. Analyze exciton localization, spin projections, and oscillator strengths, and calculate linear optical conductivity and absorption. For 2D and quasi-2D materials, calculate microscopic dielectric screening and use it in the Bethe–Salpeter equation.</p>
+        <h3>Examples</h3>
+        <ul>
+          <li><strong>Monolayer hBN.</strong> Calculate the exciton spectrum and identify the states that contribute to optical absorption. <a href="https://xatu-documentation.readthedocs.io/en/latest/quickstart.html">Quick-start tutorial</a></li>
+          <li><strong>Monolayer MoS₂.</strong> Resolve the A and B exciton peaks in the optical spectrum. <a href="https://doi.org/10.1016/j.cpc.2023.109001">Published example</a></li>
+        </ul>
+        <p>Optional band self-energy corrections are available in the real-space workflow.</p>
+        <p><a href="https://github.com/xatu-code/xatu">XATU on GitHub</a></p>
+      </section>
       <section id="installation">
         <h2>Installation</h2>
         <p>Install GCC with C++ and Fortran support, OpenMP, Armadillo, OpenBLAS, LAPACK, and ARPACK. On Ubuntu, Debian, or WSL:</p>
@@ -46,7 +57,6 @@ bin/xatu --w90 1 -n 10 -e -c hBN_tb.dat hBN_exciton.in</code></pre><p><code>-n</
         <p>To solve the BSE with microscopic screening, set <code>potential</code> to <code>rpa</code> in the exciton input, include <code>gcutoff</code> to select reciprocal-space matrix elements, and set <code>function</code> to <code>exciton</code> in the screening input. For screening calculations alone, choose <code>dielectric</code>, <code>inversedielectric</code>, or <code>polarizability</code>.</p>
         <p><a href="https://github.com/xatu-code/xatu/tree/master/examples/screeningconfig">Example screening inputs</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/input_files/screening.html">Screening keyword reference</a> · <a href="https://doi.org/10.1038/s41524-026-02283-8">Microscopic screening paper</a></p>
       </section>
-      <section id="keywords"><h2>Input keywords</h2><p>Put each exciton keyword on its own line after <code>#</code>, followed by its value on the next line.</p><dl><dt><strong><code>label</code></strong></dt><dd>Prefix for output files.</dd><dt><strong><code>ncells</code></strong></dt><dd>Number of k-points along each reciprocal direction.</dd><dt><strong><code>bands / bandlist</code></strong></dt><dd>Use a band count near the gap or select band indices explicitly. Index 0 denotes the highest valence band, and 1 the lowest conduction band.</dd><dt><strong><code>dielectric</code></strong></dt><dd>Substrate and medium permittivities and the Rytova–Keldysh screening length in ångströms.</dd><dt><strong><code>potential</code></strong></dt><dd>Direct interaction: <code>keldysh</code>, <code>coulomb</code>, or <code>rpa</code>. RPA requires a screening input and reciprocal-space matrix elements.</dd><dt><strong><code>exchange / exchange.potential</code></strong></dt><dd>Enable exchange and select its interaction potential.</dd><dt><strong><code>gcutoff</code></strong></dt><dd>Reciprocal-vector cutoff. Its presence selects reciprocal-space matrix elements.</dd><dt><strong><code>selfenergy / selfenergy.potential</code></strong></dt><dd>Enable the band self-energy correction with <code>selfenergy</code> set to <code>true</code>. Choose <code>keldysh</code> (default) or <code>coulomb</code>. Use <code>-i</code> to write the band corrections to <code>&lt;label&gt;.selfenergy</code>. Band self-energy corrections apply only in real space; they are not included in the reciprocal-space RPA workflow (<code>potential = rpa</code> with <code>gcutoff</code>).</dd><dt><strong><code>scissor</code></strong></dt><dd>Rigid shift in electron–hole transition energies, in eV.</dd></dl><p><a href="https://xatu-documentation.readthedocs.io/en/latest/input_files/exciton.html">Full exciton keyword reference</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/input_files/screening.html">Screening input</a> · <a href="https://xatu-documentation.readthedocs.io/en/latest/input_files/absorption.html">Optical input</a></p></section>
     </div>
   </main>
   <footer><div class="wrap"><a href="./">Ecosystem home</a><a href="https://github.com/xatu-code/xatu">Source code</a></div></footer>
