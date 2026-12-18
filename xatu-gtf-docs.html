@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build and use XATU.GTF to calculate excitons and optical absorption from Gaussian-basis CRYSTAL calculations.">
+  <title>XATU.GTF documentation | XATU ecosystem</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="./">XATU ecosystem</a>
+      <div class="navlinks"><a href="xatu.html">XATU</a><a href="optix.html">OptiX</a><a href="xatu-gtf.html">XATU.GTF</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero"><div class="wrap">
+      <h1>XATU.GTF documentation</h1>
+      <p>Calculate exciton energies, wavefunctions, and linear optical spectra from Gaussian-basis CRYSTAL calculations using the Bethe–Salpeter equation (BSE).</p>
+      <div class="actions"><a class="button" href="#installation">Installation</a><a class="button secondary" href="#quickstart">Quick start</a><a class="button secondary" href="#workflow">Workflow</a><a class="button secondary" href="#examples">Examples</a></div>
+    </div></section>
+    <div class="wrap content">
+      <section id="installation">
+        <h2>Installation</h2>
+        <p>Install GNU Make, an MPI C++ compiler wrapper with C++17 support, gfortran, OpenMP, Armadillo, and BLAS/LAPACK. The supplied makefile uses a 64-bit BLAS integer interface with OpenBLAS. Match the Armadillo defines and link libraries to your system’s BLAS/LAPACK integer interface before building.</p>
+        <pre style="overflow:auto;padding:1rem;background:#e4efed"><code>git clone https://github.com/xatu-code/XatuGTF.git
+cd XatuGTF
+make -f Makefile_MPI build</code></pre>
+        <p>Each calculation stage has a driver in <code>main/</code>. Edit the driver’s input settings, then build it by passing its filename without <code>.cpp</code> as the make target. Run commands from the repository root so the relative <code>InputFiles/</code> and <code>Results/</code> paths resolve.</p>
+        <p><a href="https://github.com/xatu-code/XatuGTF/blob/main/Makefile_MPI">MPI makefile</a></p>
+      </section>
+      <section id="quickstart">
+        <h2>Quick start with the phosphorene inputs</h2>
+        <ol>
+          <li>Start with the <a href="https://github.com/xatu-code/XatuGTF/tree/main/InputFiles">bundled inputs</a>. Use <code>Pho_PBE0_1D_0f.outp</code> for the CRYSTAL electronic structure and <code>Bases_custom.txt</code> for the Gaussian basis data.</li>
+          <li>Set <code>exciton_file</code> in the BSE drivers and the excitonic absorption driver to the same configuration. The repository ships it as <code>InputFiles/Pho_88x66_alpha</code>, without an extension. Set <code>outp_file</code> and <code>ncells</code> consistently across drivers. The shipped phosphorene drivers use <code>ncells = 43</code>.</li>
+          <li>Choose the density-fitting metric and generate the corresponding integrals first. Use the same integral tag in the producers’ <code>savefile</code> and consumers’ <code>intName</code>. The sample drivers use <code>custom</code>.</li>
+          <li>Build and run each stage in the order below. After editing a driver’s input settings, rebuild that driver before running it.</li>
+        </ol>
+        <p>For example, after generating the integrals, build and run the direct diagonal block. The two positive displacements set in the shipped driver become four after the code adds their negatives. With those defaults, use a multiple of four MPI ranks and keep the rank count within the number of displacement–k-point tasks.</p>
+        <pre style="overflow:auto;padding:1rem;background:#e4efed"><code>make -f Makefile_MPI xatuGTF_diagW_MPI
+mpirun -np 4 bin/xatuGTF_diagW_MPI</code></pre>
+        <h3 id="configuration">Exciton configuration</h3>
+        <p>The <a href="https://github.com/xatu-code/XatuGTF/blob/main/InputFiles/Pho_88x66_alpha">bundled configuration</a> illustrates the file format. <code>nki</code> and <code>nkipol</code> specify the BSE and polarizability meshes, respectively. <code>bandList</code> selects relative band indices, with 0 for the highest valence band and 1 for the lowest conduction band. <code>nbands</code> can be used instead to select counts of valence and conduction bands. <code>alpha</code> is the nonnegative attenuation parameter, which should match the attenuated Coulomb integral calculation when that metric is used.</p>
+      </section>
+      <section id="workflow">
+        <h2>Calculation workflow and outputs</h2>
+        <ol>
+          <li><strong>Gaussian integrals.</strong> Run <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_computeOverlaps_MPI.cpp">the overlap driver</a> for metric 0 or <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_computeAttenuatedCoulomb_MPI.cpp">the attenuated Coulomb driver</a> for metric 1. Generate the two-center Ewald integrals with <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_computeEwald2C_MPI.cpp">the Ewald driver</a>. For optical spectra, use <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_computeDipoles_MPI.cpp">the dipole driver</a>. Integrals are written to <code>Results/1-Integrals/</code>.</li>
+          <li><strong>BSE matrix blocks.</strong> For zero total momentum, compute the direct diagonal and off-diagonal blocks with <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_diagW_MPI.cpp">the diagonal driver</a> and <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_offdiagW_MPI.cpp">the off-diagonal driver</a>. Generate the exchange block with <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_X_MPI.cpp">the exchange driver</a> when required. The <code>.diag</code>, <code>.offdiag</code>, and <code>.exch</code> files go to <code>Results/2-BSEHamiltonian/</code>.</li>
+          <li><strong>Exciton energies and eigenvectors.</strong> Set the block-file stems and exchange option in <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_diagonalizeBSE.cpp">the diagonalization driver</a>. Build the target <code>xatuGTF_diagonalizeBSE</code> and run <code>bin/xatuGTF_diagonalizeBSE</code>. The <code>.energ</code> and <code>.eigvec</code> files go to <code>Results/3-Excitons/</code>.</li>
+          <li><strong>Optical spectra.</strong> In <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_absorption_MPI.cpp">the excitonic absorption driver</a>, set <code>excName</code> to the diagonalization output stem and <code>intName</code> to the dipole-integral tag. For a comparison spectrum, use <a href="https://github.com/xatu-code/XatuGTF/blob/main/main/xatuGTF_absorption_singleparticle_MPI.cpp">the independent-particle absorption driver</a>. The <code>.absor</code> and <code>.absorSP</code> files go to <code>Results/4-Absorption/</code>.</li>
+        </ol>
+      </section>
+      <section id="examples">
+        <h2>Published examples</h2>
+        <ul>
+          <li><strong>Phosphorene.</strong> Compare absorption for the two in-plane light polarizations and inspect low-energy exciton wavefunctions.</li>
+          <li><strong>Solid argon.</strong> Compare the independent-particle and excitonic optical spectra of a three-dimensional crystal.</li>
+        </ul>
+        <p><a href="xatu-gtf.html#calculations">Figures for both examples</a> · <a href="https://journals.aps.org/prresearch/supplemental/10.1103/PhysRevResearch.7.013156/SM.pdf">Supplemental material with CRYSTAL inputs and basis sets</a></p>
+      </section>
+      <section id="citation">
+        <h2>Citation</h2>
+        <p>M. A. García-Blázquez and J. J. Palacios. <a href="https://doi.org/10.1103/PhysRevResearch.7.013156">First-principles excitons in periodic systems with Gaussian density fitting and Ewald potential functions</a>. <em>Physical Review Research</em> <strong>7</strong>, 013156 (2025).</p>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap"><a href="xatu-gtf.html">XATU.GTF overview</a><a href="https://github.com/xatu-code/XatuGTF">Repository</a></div></footer>
+</body>
+</html>
